@@ -1,0 +1,22 @@
+---
+import { setup } from '../data/site-content';
+---
+<section id="ways-to-work" class="bg-white pb-fl-51 pt-fl-50">
+  <div class="container-x">
+    <h2 class="text-center text-fl-h2-setup font-bold leading-[1.25] text-ink lg:leading-[2.125rem]">{setup.title}</h2>
+    <p class="mt-[1.5625rem] text-center text-[1.0625rem] leading-[1.6875rem] text-[#5a5e6e]">{setup.subtitle}</p>
+
+    <div class="mx-auto mt-fl-41 grid max-w-[68.5rem] auto-rows-fr gap-6 md:grid-cols-2 lg:gap-x-10">
+      {setup.options.map((o) => (
+        <div class="rounded-[1.125rem] border border-[#d9d3f3] border-l-4 border-l-primary bg-setup-card py-5 pl-4 pr-5 shadow-[0_0.375rem_1rem_rgba(43,35,121,0.12)] transition-transform duration-200 hover:-translate-y-0.5">
+          <h3 class="text-[1.1875rem] font-semibold leading-[1.6875rem] text-ink">{o.title}</h3>
+          <p class="mt-[0.9375rem] text-[1.0625rem] leading-[1.59375rem] text-body">{o.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-fl-44 flex justify-center">
+      <a href="#contact" class="inline-flex min-h-[3.75rem] w-full max-w-[17.9375rem] items-center justify-center rounded-lg bg-primary text-fl-cta text-white shadow-cta transition hover:bg-primary-dark lg:min-h-[4.3125rem]">{setup.cta}</a>
+    </div>
+  </div>
+</section>

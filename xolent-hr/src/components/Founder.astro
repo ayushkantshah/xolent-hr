@@ -1,0 +1,15 @@
+---
+import { founder } from '../data/site-content';
+---
+<section id="about" class="bg-[linear-gradient(180deg,#f6f3f3_0%,#fbf6f3_100%)] pb-fl-51 pt-fl-52">
+  <div class="container-x">
+    <div class="mx-auto max-w-[60rem] rounded-[1.5rem] border border-[#c9c4d3] bg-white px-6 pb-[1.25rem] pt-[1.3125rem] text-center shadow-[0_0.875rem_1.875rem_rgba(0,0,0,0.08)] sm:px-10">
+      <!-- Placeholder avatar: replace with the founder photo when available -->
+      <div role="img" aria-label="Founder photo placeholder" class="mx-auto h-fl-avatar w-fl-avatar rounded-full bg-avatar"></div>
+      <p class="mt-[1.625rem] text-[0.9375rem] font-bold uppercase leading-5 tracking-[0.12em] text-primary-dark">{founder.eyebrow}</p>
+      <h2 class="mt-[1.625rem] text-fl-h2-founder font-bold leading-[1.25] text-ink sm:leading-[2.125rem]">{founder.title}</h2>
+      <p class="mx-auto mt-[1.625rem] max-w-[43.75rem] text-[1.0625rem] leading-[1.71875rem] text-body">{founder.body}</p>
+      <a href={founder.linkHref} class="mt-[1.4375rem] inline-block text-[1.125rem] font-bold leading-[1.6875rem] text-primary-dark underline underline-offset-2 hover:text-primary">{founder.linkLabel}</a>
+    </div>
+  </div>
+</section>

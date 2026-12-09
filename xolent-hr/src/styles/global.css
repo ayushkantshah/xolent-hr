@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens for the Xolent HR recreation.
+ * [S] = sampled from video pixels, [E] = estimated visually (verify in QA).
+ */
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-primary: #4e29d9;        /* [S] buttons */
+  --color-primary-dark: #2b2379;   /* [S] footer bg, [E] headings/nav */
+  --color-pill-text: #4b3bb0;      /* [E] step pill text */
+  --color-bg-lavender: #f2f0fd;    /* [S] hero, how it works, contact */
+  --color-bg-cream: #fbf6f3;       /* [S] comparison, founder */
+  --color-card-lavender: #ebe7fd;  /* [S] FAQ / comparison card */
+  --color-setup-card: #f1eefc;     /* [E] setup cards */
+  --color-pill-bg: #e3e0fc;        /* [S] step pill, check badge */
+  --color-avatar: #d5caf5;         /* [S] founder placeholder */
+  --color-ink: #1a1a2e;            /* [E] headings */
+  --color-body: #24242c;           /* [E] body text */
+  --color-muted: #6b6b78;          /* [E] muted text */
+  --color-line: #c6c5ca;           /* [S] header hairline */
+
+  --shadow-card: 0 0.625rem 1.875rem rgba(43, 35, 121, 0.12);       /* [E] */
+  --shadow-soft: 0 0.375rem 0.875rem rgba(43, 35, 121, 0.12);        /* [E] */
+  --shadow-cta: 0 0.5rem 1.25rem rgba(78, 41, 217, 0.22);         /* [E] */
+  --shadow-form: 0 1rem 2.5rem rgba(43, 35, 121, 0.14);       /* [E] */
+
+  --radius-card: 1.125rem;
+
+  /* Fluid tokens: clamp(min, linear interpolation 375px to 1250px, max). Max equals the 1366px desktop value. */
+  --text-fl-eyebrow: clamp(0.875rem, calc(0.821429rem + 0.228571vw), 1rem);
+  --text-fl-h1: clamp(1.75rem, calc(1.642857rem + 0.457143vw), 2rem);
+  --text-fl-h2: clamp(1.5rem, calc(1.392857rem + 0.457143vw), 1.75rem);
+  --text-fl-h2-setup: clamp(1.5rem, calc(1.411607rem + 0.377143vw), 1.70625rem);
+  --text-fl-h2-faq: clamp(1.5rem, calc(1.414286rem + 0.365714vw), 1.7rem);
+  --text-fl-h2-cmp: clamp(1.375rem, calc(1.251786rem + 0.525714vw), 1.6625rem);
+  --text-fl-h2-founder: clamp(1.5rem, calc(1.427679rem + 0.308571vw), 1.66875rem);
+  --text-fl-h2-contact: clamp(1.5rem, calc(1.433036rem + 0.285714vw), 1.65625rem);
+  --text-fl-packtitle: clamp(1.5625rem, calc(1.508929rem + 0.228571vw), 1.6875rem);
+  --text-fl-with: clamp(1.625rem, calc(1.483036rem + 0.605714vw), 1.95625rem);
+  --text-fl-cta: clamp(1.25rem, calc(1.223214rem + 0.114286vw), 1.3125rem);
+  --spacing-fl-26: clamp(1.25rem, calc(1.089286rem + 0.685714vw), 1.625rem);
+  --spacing-fl-35: clamp(1.5rem, calc(1.205357rem + 1.257143vw), 2.1875rem);
+  --spacing-fl-41: clamp(1.75rem, calc(1.401786rem + 1.485714vw), 2.5625rem);
+  --spacing-fl-44: clamp(1.875rem, calc(1.5rem + 1.6vw), 2.75rem);
+  --spacing-fl-45: clamp(2.125rem, calc(1.830357rem + 1.257143vw), 2.8125rem);
+  --spacing-fl-50: clamp(2.375rem, calc(2.053571rem + 1.371429vw), 3.125rem);
+  --spacing-fl-51: clamp(2.375rem, calc(2.026786rem + 1.485714vw), 3.1875rem);
+  --spacing-fl-52: clamp(2.5rem, calc(2.178571rem + 1.371429vw), 3.25rem);
+  --spacing-fl-65: clamp(2.5rem, calc(1.830357rem + 2.857143vw), 4.0625rem);
+  --spacing-fl-128: clamp(3.5rem, calc(1.571429rem + 8.228571vw), 8rem);
+  --spacing-fl-144: clamp(4rem, calc(1.857143rem + 9.142857vw), 9rem);
+  --spacing-fl-avatar: clamp(7.5rem, calc(6.214286rem + 5.485714vw), 10.5rem);
+  --spacing-fl-gap-hero: clamp(2rem, calc(-6.5rem + 13.2812vw), 4.125rem);
+  --spacing-fl-gutter: clamp(1rem, calc(0.263125rem + 4.2105vw), 1.25rem);
+}
+
+/* Everything is sized in rem. Up to ~1880px wide the root stays 16px (so 1366px desktop is unchanged);
+   beyond that the whole layout scales gently, capped at 24px, so it does not look tiny on ultra-wide screens. */
+html { font-size: max(1rem, min(0.85vw, 1.5rem)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (min-width: 64rem) { html { scroll-padding-top: 6.875rem; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+body { font-family: var(--font-sans); color: var(--color-body); background: #fff; -webkit-font-smoothing: antialiased; min-width: 0; overflow-x: clip; overflow-wrap: break-word; }
+@layer base {
+  img, svg, video { max-width: 100%; height: auto; }
+  :where(input, textarea, button, select) { max-width: 100%; }
+}
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+@layer components {
+  .container-x { max-width: 76rem; margin-inline: auto; padding-inline: var(--spacing-fl-gutter); }
+  @media (min-width: 64rem) { .container-x { padding-inline: 0.9375rem; } }
+}

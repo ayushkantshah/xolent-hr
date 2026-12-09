@@ -1,0 +1,17 @@
+---
+import { footer as f } from '../data/site-content';
+---
+<footer class="bg-primary-dark pb-12 pt-[3.0625rem] text-white">
+  <div class="mx-auto max-w-[84.25rem] px-5 lg:px-[5.0625rem]">
+    <p class="text-[1.03125rem] font-bold leading-[1.6875rem]">{f.company}</p>
+    <p class="text-[0.9375rem] leading-[1.6875rem]">{f.address}</p>
+    <div class="mt-[0.6875rem] text-[0.9375rem] leading-[1.6875rem]"><p>{f.email}</p><p>{f.phone}</p></div>
+    <ul class="mt-[0.6875rem] text-[0.9375rem] leading-[1.625rem]">
+      {f.links.map((l) => <li><a href={l.href} class="underline">{l.label}</a></li>)}
+    </ul>
+    <p class="mt-[0.8125rem] text-[0.9375rem] leading-[1.6875rem]">{f.candidatesLabel}&nbsp; <a class="underline" href={`mailto:${f.candidatesEmail}`}>{f.candidatesEmail}</a></p>
+    <hr class="mt-[1rem] border-0 border-t border-white/90" />
+    <a href="#" aria-label="LinkedIn" class="mt-[1.125rem] inline-flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-full bg-[#0a66c2] text-[0.875rem] font-bold text-white">in</a>
+    <p class="mt-[0.6875rem] text-[0.9375rem] leading-[1.6875rem]">{f.copyright}</p>
+  </div>
+</footer>

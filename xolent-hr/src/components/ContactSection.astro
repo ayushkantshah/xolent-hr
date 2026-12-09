@@ -1,0 +1,19 @@
+---
+import { contact } from '../data/site-content';
+import ContactForm from './ContactForm';
+---
+<section id="contact" class="border-t border-[#1c1c2a] bg-bg-lavender pb-fl-128 pt-fl-51">
+  <div class="container-x grid gap-10 lg:grid-cols-[1fr_minmax(0,37.25rem)] lg:gap-12 xl:grid-cols-[minmax(0,33.5625rem)_minmax(0,37.25rem)] xl:justify-between xl:gap-0 xl:pr-[0.375rem]">
+    <div class="lg:pt-[0.125rem]">
+      <p class="text-[1rem] font-bold uppercase leading-5 tracking-[0.08em] text-primary">{contact.eyebrow}</p>
+      <h2 class="mt-7 text-fl-h2-contact font-bold leading-[1.25] text-ink lg:leading-[2.125rem]">{contact.title}</h2>
+      <p class="mt-[1.625rem] max-w-[31.875rem] text-[1.0625rem] leading-[1.6875rem] text-body">{contact.intro}</p>
+      <hr class="mt-[1.5625rem] border-0 border-t border-[#9d9baa]" />
+      <ul class="mt-[1.5625rem] flex flex-col gap-[0.8125rem] text-[1.0625rem] leading-[1.6875rem] text-ink">
+        {contact.details.map((d) => <li>{d}</li>)}
+      </ul>
+      <p class="mt-[2.5625rem] max-w-[33.125rem] text-[1rem] font-medium leading-6 text-[#5b5b70] underline">{contact.note}</p>
+    </div>
+    <ContactForm client:load />
+  </div>
+</section>
